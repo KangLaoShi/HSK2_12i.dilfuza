@@ -1,463 +1,447 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="uz">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSK 2 Standard Course - Lesson 12</title>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX transformation in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="uz"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;HSK 2 Standard Course - Lesson 12&lt;/title&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- React &amp; ReactDOM --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Babel for JSX transformation in the browser --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="bg-gray-100 font-sans"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect } = React;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const vocabData = [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '得', pinyin: 'de', uz: "holat/daraja to'ldiruvchisi yasovchi", ru: 'частица для обстоятельства/степени', en: 'structural particle for degree complement' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '妻子', pinyin: 'qīzi', uz: "rafiqa, turmush o'rtog'i", ru: 'жена', en: 'wife' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '雪', pinyin: 'xuě', uz: 'qor', ru: 'снег', en: 'snow' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '零', pinyin: 'líng', uz: 'nol', ru: 'ноль', en: 'zero' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '度', pinyin: 'dù', uz: 'daraja', ru: 'градус', en: 'degree' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '穿', pinyin: 'chuān', uz: 'kiyinmoq', ru: 'надевать, носить', en: 'to wear, to put on' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '进', pinyin: 'jìn', uz: 'kirmoq', ru: 'входить', en: 'to enter' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '弟弟', pinyin: 'dìdi', uz: 'uka', ru: 'младший брат', en: 'younger brother' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ hanzi: '近', pinyin: 'jìn', uz: 'yaqin', ru: 'близко', en: 'near, close' }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const dialogData = [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title: { hanzi: '在教室', uz: 'Sinfxonada', ru: 'В классе', en: 'In the classroom' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '你每天早上几点起床？', pinyin: 'Nǐ měi tiān zǎoshang jǐ diǎn qǐ chuáng?', uz: 'Har kuni ertalab soat nechada turasan?', ru: 'Во сколько ты просыпаешься каждое утро?', en: 'What time do you wake up every morning?' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '六点多。', pinyin: 'Liù diǎn duō.', uz: "Oltidan o'tganda.", ru: 'Немного после шести.', en: 'A little after six.' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '你比我早起一个小时。', pinyin: 'Nǐ bǐ wǒ zǎo qǐ yí ge xiǎoshí.', uz: 'Sen mendan bir soat oldin turar ekansan.', ru: 'Ты просыпаешься на час раньше меня.', en: 'You wake up an hour earlier than me.' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '我睡得也早，我每天晚上十点就睡觉。早睡早起身体好。', pinyin: 'Wǒ shuì de yě zǎo, wǒ měi tiān wǎnshang shí diǎn jiù shuì jiào. Zǎo shuì zǎo qǐ shēntǐ hǎo.', uz: "Kechqurun ham erta uxlayman-da, kechqurun soat o'n bo'lishi bilan uxlab qolaman. Erta uxlab, erta turish sog'liq uchun foydali.", ru: 'Я тоже рано ложусь, каждый вечер в десять часов засыпаю. Рано ложиться и рано вставать полезно для здоровья.', en: 'I sleep early too, I go to bed at ten every night. Early to bed and early to rise is good for health.' }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>]</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title: { hanzi: '在朋友家', uz: "Do'st uyida", ru: 'В доме друга', en: "At a friend's house" },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '再来点儿米饭吧，你吃得太少了。', pinyin: 'Zài lái diǎnr mǐfàn ba, nǐ chī de tài shǎo le.', uz: 'Yana guruch olib kelay, juda ham kam yeyabsan.', ru: 'Съешь еще немного риса, ты ешь слишком мало.', en: 'Have some more rice, you eat too little.' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '不少了，今天吃得很好，太谢谢你了。', pinyin: 'Bù shǎo le, jīntiān chī de hěn hǎo, tài xièxie nǐ le.', uz: 'Kam emas, bugun ancha yaxshi yedim, katta rahmat.', ru: 'Не мало, сегодня я поел очень хорошо, большое спасибо.', en: 'Not little, I ate very well today, thank you very much.' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '你做饭做得怎么样？', pinyin: 'Nǐ zuò fàn zuò de zěnmeyàng?', uz: 'Ovqat tayyorlash mahorating qanday?', ru: 'Как ты готовишь еду?', en: 'How is your cooking?' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '不怎么样，我妻子比我做得好。', pinyin: 'Bù zěnmeyàng, wǒ qīzi bǐ wǒ zuò de hǎo.', uz: "Unchalik yaxshi emas, rafiqam mendan ko'ra yaxshi tayyorlaydi.", ru: 'Не очень, моя жена готовит лучше меня.', en: 'Not very good, my wife cooks better than me.' }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>]</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title: { hanzi: '在家门口', uz: 'Eshik oldida', ru: 'У дверей дома', en: 'At the door of the house' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '下雪了，今天真冷。', pinyin: 'Xià xuě le, jīntiān zhēn lěng.', uz: "Qor yog'ibdi, bugun havo juda sovuq.", ru: 'Идет снег, сегодня действительно холодно.', en: "It's snowing, it's really cold today." },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '有零下10度吧？', pinyin: 'Yǒu líng xià shí dù ba?', uz: "Minus 10 daraja bo'lsa kerak-a?", ru: 'Наверное, минус 10 градусов?', en: 'Must be minus 10 degrees?' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '是啊，你穿得太少了，我们进房间吧。', pinyin: 'Shì a, nǐ chuān de tài shǎo le, wǒmen jìn fángjiān ba.', uz: 'Ha, juda yupqa kiyinibsan, ichkariga kira qolaylik.', ru: 'Да, ты одет слишком легко, давай зайдем в комнату.', en: "Yes, you are wearing too little, let's go inside the room." },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '好吧。', pinyin: 'Hǎo ba.', uz: 'Mayli.', ru: 'Хорошо.', en: 'Okay.' }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>]</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title: { hanzi: '在家里', uz: 'Uyda', ru: 'Дома', en: 'At home' },</p>
-<p class="p1"><span class="Apple-converted-space">            </span>lines: [</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '你在忙什么呢？', pinyin: 'Nǐ zài máng shénme ne?', uz: 'Nima bilan bandsan?', ru: 'Чем ты занят?', en: 'What are you busy with?' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '我弟弟让我帮他找个房子，现在他家离公司有点儿远。', pinyin: 'Wǒ dìdi ràng wǒ bāng tā zhǎo ge fángzi, xiànzài tā jiā lí gōngsī yǒudiǎnr yuǎn.', uz: 'Ukam uy topishga yordam berishimni so\'ragandi. Hozir uning uyi ishxonasidan bir oz uzoq.', ru: 'Мой младший брат попросил меня помочь ему найти дом, сейчас его дом немного далеко от компании.', en: 'My younger brother asked me to help him find a house, currently his home is a bit far from the company.' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'A', hanzi: '住得远真的很累！', pinyin: 'Zhù de yuǎn zhēn de hěn lèi!', uz: 'Uzoqda yashash haqiqatdan charchoqli.', ru: 'Жить далеко действительно утомительно!', en: 'Living far away is really tiring!' },</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{ speaker: 'B', hanzi: '是啊，他也希望能住得近一点儿。', pinyin: 'Shì a, tā yě xīwàng néng zhù de jìn yīdiǎnr.', uz: 'Ha, u ham yaqinroq joyda yashashni xohlaydi.', ru: 'Да, он тоже надеется жить немного поближе.', en: 'Yes, he also hopes to be able to live a bit closer.' }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>]</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const vocabQuizData = [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '妻子', options: ['qor', "rafiqa, turmush o'rtog'i", 'uka', 'daraja'], a: "rafiqa, turmush o'rtog'i" },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '雪', options: ['kiyinmoq', 'kirmoq', 'nol', 'qor'], a: 'qor' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '零', options: ['nol', 'yaqin', 'daraja', 'uka'], a: 'nol' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '度', options: ['qor', 'daraja', "rafiqa, turmush o'rtog'i", 'nol'], a: 'daraja' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '穿', options: ['kirmoq', 'uka', 'kiyinmoq', 'yaqin'], a: 'kiyinmoq' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '进', options: ['kiyinmoq', 'kirmoq', 'yaqin', 'uka'], a: 'kirmoq' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '弟弟', options: ["rafiqa, turmush o'rtog'i", 'uka', 'qor', 'nol'], a: 'uka' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '近', options: ['yaqin', 'kiyinmoq', 'daraja', 'kirmoq'], a: 'yaqin' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '得', options: ['qor', "holat/daraja to'ldiruvchisi yasovchi", 'uka', "rafiqa, turmush o'rtog'i"], a: "holat/daraja to'ldiruvchisi yasovchi" },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '房间', options: ['xona', 'uy', 'uka', 'qor'], a: 'xona' }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const grammarQuizData = [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他汉语说（<span class="Apple-converted-space">  </span>）很好。', options: ['的', '得', '地'], a: '得' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '我睡（<span class="Apple-converted-space">  </span>）也早。', options: ['得', '的', '地'], a: '得' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '你起得早（<span class="Apple-converted-space">  </span>）早？', options: ['没', '不', '吗'], a: '不' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他（<span class="Apple-converted-space">  </span>）我学得好。', options: ['有', '比', '是'], a: '比' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '姐姐跑得比我（<span class="Apple-converted-space">  </span>）。', options: ['跑', '得', '快'], a: '快' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '我妻子比我做（<span class="Apple-converted-space">  </span>）好。', options: ['得', '的', '地'], a: '得' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他写汉字写（<span class="Apple-converted-space">  </span>）很好。', options: ['的', '得', '不'], a: '得' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '你每天早上几点（<span class="Apple-converted-space">  </span>）床？', options: ['睡', '起', '去'], a: '起' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '昨天下雪下（<span class="Apple-converted-space">  </span>）很大。', options: ['得', '的', '不'], a: '得' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他每天晚上十点（<span class="Apple-converted-space">  </span>）睡觉。', options: ['才', '就', '还'], a: '就' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '你穿（<span class="Apple-converted-space">  </span>）太少了。', options: ['的', '得', '吗'], a: '得' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '今天冷，有零（<span class="Apple-converted-space">  </span>）十度吧。', options: ['上', '下', '中'], a: '下' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他家（<span class="Apple-converted-space">  </span>）公司有点儿远。', options: ['比', '在', '离'], a: '离' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他也希望（<span class="Apple-converted-space">  </span>）住得近一点儿。', options: ['穿', '进', '能'], a: '能' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '我弟弟让我（<span class="Apple-converted-space">  </span>）他找个房子。', options: ['帮', '进', '比'], a: '帮' }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const fillBlanksData = [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '她唱得', options: ['很漂亮', '很好', '很快'], a: '很好', full: '她唱得很好。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '爸爸开车开得', options: ['很大', '很好', '很快'], a: '很快', full: '爸爸开车开得很快。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '哥哥比我吃得', options: ['多', '读', '写'], a: '多', full: '哥哥比我吃得多。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '爸爸比妈妈做饭做得', options: ['快', '好', '大'], a: '好', full: '爸爸比妈妈做饭做得好。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '雨下得', options: ['很大', '很漂亮', '起床'], a: '很大', full: '雨下得很大。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '你穿得太', options: ['少了', '近了', '远了'], a: '少了', full: '你穿得太少了。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '我每天晚上十点就', options: ['睡觉', '起床', '下雪'], a: '睡觉', full: '我每天晚上十点就睡觉。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '今天真冷，有零下十', options: ['度', '号', '点'], a: '度', full: '今天真冷，有零下十度。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '现在他家离公司有点儿', options: ['远', '快', '早'], a: '远', full: '现在他家离公司有点儿远。' },</p>
-<p class="p1"><span class="Apple-converted-space">          </span>{ q: '他也希望能住得', options: ['近一点儿', '早一点儿', '多一点儿'], a: '近一点儿', full: '他也希望能住得近一点儿。' }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const SpeakerIcon = () =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"&gt;&lt;/path&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>function App() {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const [activeTab, setActiveTab] = useState("Lug'at");</p>
-<p class="p1"><span class="Apple-converted-space">          </span>const tabs = ["Lug'at", "Lug'at Testi", "Matnlar", "Grammatika", "Grammatika Testi", "Mashqlar"];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const playAudio = (text, e) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (e) e.stopPropagation();</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const synth = window.speechSynthesis;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const utterance = new SpeechSynthesisUtterance(text);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>utterance.lang = 'zh-CN';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>synth.speak(utterance);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const VocabFlashcards = () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const [currentIndex, setCurrentIndex] = useState(0);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const [isFlipped, setIsFlipped] = useState(false);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const nextCard = () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setIsFlipped(false);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setCurrentIndex((prev) =&gt; (prev + 1) % vocabData.length);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>};</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const prevCard = () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setIsFlipped(false);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setCurrentIndex((prev) =&gt; (prev - 1 + vocabData.length) % vocabData.length);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const card = vocabData[currentIndex];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="flex flex-col items-center justify-center p-4 h-full"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                  </span>className="w-full max-w-md h-64 bg-white rounded-xl shadow-lg cursor-pointer transform transition-transform duration-500 flex flex-col justify-center items-center relative p-6 border-2 border-indigo-50"</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>onClick={() =&gt; setIsFlipped(!isFlipped)}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>onClick={(e) =&gt; playAudio(card.hanzi, e)}</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>className="absolute top-4 right-4 p-2 bg-blue-50 rounded-full hover:bg-blue-100 transition-colors"</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;SpeakerIcon /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/button&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                  </span></p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{!isFlipped ? (</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-6xl font-bold text-gray-800"&gt;{card.hanzi}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>) : (</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="text-center flex flex-col space-y-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="text-3xl font-semibold text-indigo-600 mb-2"&gt;{card.pinyin}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="text-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span className="font-bold text-gray-500 text-sm block"&gt;UZ:&lt;/span&gt;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                        </span>{card.uz}</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="text-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span className="font-bold text-gray-500 text-sm block"&gt;RU:&lt;/span&gt;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                        </span>{card.ru}</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="text-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span className="font-bold text-gray-500 text-sm block"&gt;EN:&lt;/span&gt;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                        </span>{card.en}</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>)}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex space-x-6 mt-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button onClick={prevCard} className="px-6 py-2 bg-indigo-500 text-white rounded-lg shadow hover:bg-indigo-600 transition-colors"&gt;Oldingi&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button onClick={nextCard} className="px-6 py-2 bg-indigo-500 text-white rounded-lg shadow hover:bg-indigo-600 transition-colors"&gt;Keyingi&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="mt-4 text-gray-500"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{currentIndex + 1} / {vocabData.length}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const Quiz = ({ data, isGrammar }) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const [currentQ, setCurrentQ] = useState(0);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const [score, setScore] = useState(0);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const [showScore, setShowScore] = useState(false);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const handleAnswer = (option) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">              </span>if (option === data[currentQ].a) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>setScore(score + 1);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>}</p>
-<p class="p1"><span class="Apple-converted-space">              </span>const nextQ = currentQ + 1;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>if (nextQ &lt; data.length) {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>setCurrentQ(nextQ);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>setShowScore(true);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const restart = () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setCurrentQ(0);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setScore(0);</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setShowScore(false);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>if (showScore) {</p>
-<p class="p1"><span class="Apple-converted-space">              </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex flex-col items-center justify-center p-8 bg-white rounded-xl shadow border border-gray-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h2 className="text-3xl font-bold mb-4 text-indigo-700"&gt;Natija: {score} / {data.length}&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;button onClick={restart} className="px-6 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition"&gt;Qayta boshlash&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow border border-gray-100 relative"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="absolute top-6 right-8 text-gray-400 font-medium"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{currentQ + 1} / {data.length}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="mb-2 text-sm text-gray-500 font-bold uppercase tracking-wider text-center pr-12"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{isGrammar ? "To'g'ri variantni tanlang:" : "Quyidagi iyeroglifning to'g'ri tarjimasini tanlang:"}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex justify-center items-center mb-10 mt-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h2 className={`font-bold text-gray-800 text-center ${isGrammar ? 'text-3xl' : 'text-7xl'}`}&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>{data[currentQ].q}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="grid grid-cols-1 md:grid-cols-2 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{data[currentQ].options.map((opt, i) =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                      </span>key={i}<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                      </span>onClick={() =&gt; handleAnswer(opt)}</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>className="p-4 bg-gray-50 text-gray-700 rounded-lg shadow-sm border border-gray-200 hover:bg-indigo-50 hover:border-indigo-300 transition text-lg"</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>{opt}</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>))}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const Dialogues = () =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-8 pb-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>{dialogData.map((dialog, i) =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div key={i} className="bg-white rounded-xl shadow p-6 border border-gray-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h3 className="text-2xl font-bold text-indigo-700 mb-4 pb-2 border-b"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>{dialog.title.hanzi}<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span className="text-sm text-gray-500 font-normal ml-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                       </span>({dialog.title.uz} / {dialog.title.ru} / {dialog.title.en})</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>{dialog.lines.map((line, j) =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div key={j} className="flex gap-4 p-3 rounded hover:bg-gray-50 transition relative group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="font-bold text-xl text-indigo-500 w-8 flex-shrink-0"&gt;{line.speaker}:&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>&lt;div className="text-xl text-gray-800 mb-1 flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>{line.hanzi}</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; playAudio(line.hanzi)} className="p-1.5 bg-blue-50 rounded-full hover:bg-blue-100 transition opacity-0 group-hover:opacity-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                              </span>&lt;SpeakerIcon /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>&lt;div className="text-indigo-600 mb-2"&gt;{line.pinyin}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>&lt;div className="text-sm text-gray-600 space-y-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;span className="font-semibold text-gray-400"&gt;UZ:&lt;/span&gt; {line.uz}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;span className="font-semibold text-gray-400"&gt;RU:&lt;/span&gt; {line.ru}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;span className="font-semibold text-gray-400"&gt;EN:&lt;/span&gt; {line.en}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>))}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const Grammar = () =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-8 pb-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="bg-white rounded-xl shadow p-6 border border-gray-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 className="text-2xl font-bold text-indigo-700 mb-4 pb-2 border-b"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>1. 程度补语 / Daraja to'ldiruvchisi</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-4 text-gray-700 text-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;&lt;strong&gt;UZ:&lt;/strong&gt; Daraja to'ldiruvchisi ish-harakatning natijasi, darajasi, holatini tasvirlaydi yoki baholaydi. Bunda "得" ko'makchisi fe'ldan keyin qo'yiladi.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;&lt;strong&gt;RU:&lt;/strong&gt; Дополнение степени описывает результат, степень или состояние действия. Частица "得" ставится после глагола.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;&lt;strong&gt;EN:&lt;/strong&gt; The degree complement describes the result, degree, or state of an action. The particle "得" is placed after the verb.&lt;/p&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                  </span></p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-blue-50 p-4 rounded-lg mt-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 className="font-bold mb-2"&gt;Qoidalar (Rules):&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul className="list-disc pl-5 space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li&gt;&lt;strong&gt;Tasdiq (Positive):&lt;/strong&gt; Fe'l (Verb) + 得 + Sifat (Adjective). &lt;br/&gt;&lt;span className="text-indigo-600"&gt;他起得早。(U erta turadi.)&lt;/span&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li&gt;&lt;strong&gt;Inkor (Negative):&lt;/strong&gt; Fe'l (Verb) + 得 + 不 + Sifat (Adjective). &lt;br/&gt;&lt;span className="text-indigo-600"&gt;我住得不远。(Men uzoqda yashamayman.)&lt;/span&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li&gt;&lt;strong&gt;So'roq (Question):&lt;/strong&gt; Fe'l (Verb) + 得 + Sifat + 不 + Sifat? &lt;br/&gt;&lt;span className="text-indigo-600"&gt;你起得早不早？(Erta turasanmi?)&lt;/span&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li&gt;&lt;strong&gt;To'ldiruvchi bilan (With Object):&lt;/strong&gt; Fe'l + To'ldiruvchi(Object) + Fe'l + 得 + Sifat. &lt;br/&gt;&lt;span className="text-indigo-600"&gt;他说汉语说得很好。(U xitoy tilida juda yaxshi gapiradi.)&lt;/span&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="bg-white rounded-xl shadow p-6 border border-gray-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 className="text-2xl font-bold text-indigo-700 mb-4 pb-2 border-b"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>2. “比”字句 (2) / "比" Grammatikasi (2)</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="space-y-4 text-gray-700 text-lg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;&lt;strong&gt;UZ:&lt;/strong&gt; Agar fe'l holat to'ldiruvchisi "得" bilan birga kelsa, "比" so'zini fe'ldan oldin ham, to'ldiruvchidan keyin ham qo'yish mumkin.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;&lt;strong&gt;RU:&lt;/strong&gt; Если глагол идет с дополнением степени "得", "比" можно поставить как перед глаголом, так и перед дополнением.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p&gt;&lt;strong&gt;EN:&lt;/strong&gt; If the verb has a degree complement "得", "比" can be placed either before the verb or before the complement.&lt;/p&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                  </span></p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="bg-blue-50 p-4 rounded-lg mt-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 className="font-bold mb-2"&gt;Misollar (Examples):&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul className="list-disc pl-5 space-y-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;strong&gt;A + 比 + B + Fe'l + 得 + Sifat&lt;/strong&gt;&lt;br/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span className="text-indigo-600"&gt;他比我学得好。(U mendan yaxshi o'qiydi.)&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;strong&gt;A + Fe'l + 得 + 比 + B + Sifat&lt;/strong&gt;&lt;br/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span className="text-indigo-600"&gt;他学得比我好。(U mendan yaxshi o'qiydi.)&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>const FillBlanks = () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const [answers, setAnswers] = useState({});</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>const handleSelect = (index, value) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">              </span>setAnswers({...answers, [index]: value});</p>
-<p class="p1"><span class="Apple-converted-space">            </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="max-w-3xl mx-auto space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="bg-white p-6 rounded-xl shadow mb-6 border border-gray-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h2 className="text-xl font-bold mb-2 text-indigo-700"&gt;Quyidagi so'zlardan mosini tanlab gapni to'ldiring:&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p className="text-gray-500 mb-4 text-sm"&gt;Fill in the blanks with the correct words.&lt;/p&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                  </span></p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>{fillBlanksData.map((item, idx) =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div key={idx} className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="text-2xl font-medium text-gray-800 w-full sm:w-1/2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>{item.q} &lt;span className="inline-block w-24 border-b-2 border-indigo-500 mx-2 text-center text-indigo-600 font-bold"&gt;{answers[idx] || ''}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="flex gap-2 w-full sm:w-1/2 justify-end flex-wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>{item.options.map(opt =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">                              </span>key={opt}</p>
-<p class="p1"><span class="Apple-converted-space">                              </span>onClick={() =&gt; handleSelect(idx, opt)}</p>
-<p class="p1"><span class="Apple-converted-space">                              </span>className={`px-4 py-2 rounded-md shadow-sm transition-colors ${answers[idx] === opt ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 hover:bg-indigo-50 border border-gray-300'}`}</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                              </span>{opt}</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>))}</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                  </span></p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="mt-8 text-center border-t pt-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h3 className="text-lg font-bold text-gray-700 mb-4"&gt;Natijalar (Results):&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div className="flex flex-wrap justify-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                       </span>{fillBlanksData.map((item, idx) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">                         </span>const isCorrect = answers[idx] === item.a;</p>
-<p class="p1"><span class="Apple-converted-space">                         </span>const hasAnswer = answers[idx] !== undefined;</p>
-<p class="p1"><span class="Apple-converted-space">                         </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">                           </span>&lt;div key={idx} className={`px-4 py-2 rounded-full border ${hasAnswer ? (isCorrect ? 'bg-green-100 border-green-300 text-green-700' : 'bg-red-100 border-red-300 text-red-700') : 'bg-gray-100 border-gray-300 text-gray-500'}`}&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                             </span>{idx + 1}: {hasAnswer ? (isCorrect ? "To'g'ri (✓)" : "Xato (✗)") : "Bajarilmagan"}</p>
-<p class="p1"><span class="Apple-converted-space">                           </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                         </span>)</p>
-<p class="p1"><span class="Apple-converted-space">                       </span>})}</p>
-<p class="p1"><span class="Apple-converted-space">                     </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>return (</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="min-h-screen bg-gray-100 font-sans flex flex-col"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;header className="bg-indigo-700 text-white py-8 shadow-md"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="container mx-auto px-4 text-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;h1 className="text-4xl font-extrabold mb-2"&gt;第十二课: 你穿得太少了&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p className="text-xl font-medium opacity-90 tracking-wide"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;main className="flex-grow container mx-auto px-4 py-8 max-w-5xl"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="flex flex-wrap justify-center gap-2 mb-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{tabs.map((tab) =&gt; (</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>key={tab}</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>onClick={() =&gt; setActiveTab(tab)}</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>className={`px-5 py-2.5 rounded-full font-semibold transition-all duration-300 shadow-sm ${</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>activeTab === tab</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>? 'bg-indigo-600 text-white shadow-md transform scale-105'</p>
-<p class="p1"><span class="Apple-converted-space">                          </span>: 'bg-white text-gray-600 hover:bg-indigo-50 border border-gray-200'</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>}`}</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                      </span>{tab}</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>))}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="bg-gray-50 rounded-2xl p-2 md:p-6 min-h-[50vh]"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{activeTab === "Lug'at" &amp;&amp; &lt;VocabFlashcards /&gt;}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{activeTab === "Lug'at Testi" &amp;&amp; &lt;Quiz data={vocabQuizData} isGrammar={false} /&gt;}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{activeTab === "Matnlar" &amp;&amp; &lt;Dialogues /&gt;}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{activeTab === "Grammatika" &amp;&amp; &lt;Grammar /&gt;}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{activeTab === "Grammatika Testi" &amp;&amp; &lt;Quiz data={grammarQuizData} isGrammar={true} /&gt;}</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>{activeTab === "Mashqlar" &amp;&amp; &lt;FillBlanks /&gt;}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;footer className="bg-gray-800 text-gray-300 py-6 mt-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="container mx-auto px-4 text-center space-y-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p className="font-semibold text-lg"&gt;HSK 2 Standard Course - Lesson 12&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p className="text-sm opacity-75"&gt;© 2026 Dilfuza Kāng lǎo shī (telegram@diffila)&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/footer&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
-<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;App /&gt;);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<body class="bg-gray-100 font-sans">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const vocabData = [
+          { hanzi: '得', pinyin: 'de', uz: "holat/daraja to'ldiruvchisi yasovchi", ru: 'частица для обстоятельства/степени', en: 'structural particle for degree complement' },
+          { hanzi: '妻子', pinyin: 'qīzi', uz: "rafiqa, turmush o'rtog'i", ru: 'жена', en: 'wife' },
+          { hanzi: '雪', pinyin: 'xuě', uz: 'qor', ru: 'снег', en: 'snow' },
+          { hanzi: '零', pinyin: 'líng', uz: 'nol', ru: 'ноль', en: 'zero' },
+          { hanzi: '度', pinyin: 'dù', uz: 'daraja', ru: 'градус', en: 'degree' },
+          { hanzi: '穿', pinyin: 'chuān', uz: 'kiyinmoq', ru: 'надевать, носить', en: 'to wear, to put on' },
+          { hanzi: '进', pinyin: 'jìn', uz: 'kirmoq', ru: 'входить', en: 'to enter' },
+          { hanzi: '弟弟', pinyin: 'dìdi', uz: 'uka', ru: 'младший брат', en: 'younger brother' },
+          { hanzi: '近', pinyin: 'jìn', uz: 'yaqin', ru: 'близко', en: 'near, close' }
+        ];
+
+        const dialogData = [
+          {
+            title: { hanzi: '在教室', uz: 'Sinfxonada', ru: 'В классе', en: 'In the classroom' },
+            lines: [
+              { speaker: 'A', hanzi: '你每天早上几点起床？', pinyin: 'Nǐ měi tiān zǎoshang jǐ diǎn qǐ chuáng?', uz: 'Har kuni ertalab soat nechada turasan?', ru: 'Во сколько ты просыпаешься каждое утро?', en: 'What time do you wake up every morning?' },
+              { speaker: 'B', hanzi: '六点多。', pinyin: 'Liù diǎn duō.', uz: "Oltidan o'tganda.", ru: 'Немного после шести.', en: 'A little after six.' },
+              { speaker: 'A', hanzi: '你比我早起一个小时。', pinyin: 'Nǐ bǐ wǒ zǎo qǐ yí ge xiǎoshí.', uz: 'Sen mendan bir soat oldin turar ekansan.', ru: 'Ты просыпаешься на час раньше меня.', en: 'You wake up an hour earlier than me.' },
+              { speaker: 'B', hanzi: '我睡得也早，我每天晚上十点就睡觉。早睡早起身体好。', pinyin: 'Wǒ shuì de yě zǎo, wǒ měi tiān wǎnshang shí diǎn jiù shuì jiào. Zǎo shuì zǎo qǐ shēntǐ hǎo.', uz: "Kechqurun ham erta uxlayman-da, kechqurun soat o'n bo'lishi bilan uxlab qolaman. Erta uxlab, erta turish sog'liq uchun foydali.", ru: 'Я тоже рано ложусь, каждый вечер в десять часов засыпаю. Рано ложиться и рано вставать полезно для здоровья.', en: 'I sleep early too, I go to bed at ten every night. Early to bed and early to rise is good for health.' }
+            ]
+          },
+          {
+            title: { hanzi: '在朋友家', uz: "Do'st uyida", ru: 'В доме друга', en: "At a friend's house" },
+            lines: [
+              { speaker: 'A', hanzi: '再来点儿米饭吧，你吃得太少了。', pinyin: 'Zài lái diǎnr mǐfàn ba, nǐ chī de tài shǎo le.', uz: 'Yana guruch olib kelay, juda ham kam yeyabsan.', ru: 'Съешь еще немного риса, ты ешь слишком мало.', en: 'Have some more rice, you eat too little.' },
+              { speaker: 'B', hanzi: '不少了，今天吃得很好，太谢谢你了。', pinyin: 'Bù shǎo le, jīntiān chī de hěn hǎo, tài xièxie nǐ le.', uz: 'Kam emas, bugun ancha yaxshi yedim, katta rahmat.', ru: 'Не мало, сегодня я поел очень хорошо, большое спасибо.', en: 'Not little, I ate very well today, thank you very much.' },
+              { speaker: 'A', hanzi: '你做饭做得怎么样？', pinyin: 'Nǐ zuò fàn zuò de zěnmeyàng?', uz: 'Ovqat tayyorlash mahorating qanday?', ru: 'Как ты готовишь еду?', en: 'How is your cooking?' },
+              { speaker: 'B', hanzi: '不怎么样，我妻子比我做得好。', pinyin: 'Bù zěnmeyàng, wǒ qīzi bǐ wǒ zuò de hǎo.', uz: "Unchalik yaxshi emas, rafiqam mendan ko'ra yaxshi tayyorlaydi.", ru: 'Не очень, моя жена готовит лучше меня.', en: 'Not very good, my wife cooks better than me.' }
+            ]
+          },
+          {
+            title: { hanzi: '在家门口', uz: 'Eshik oldida', ru: 'У дверей дома', en: 'At the door of the house' },
+            lines: [
+              { speaker: 'A', hanzi: '下雪了，今天真冷。', pinyin: 'Xià xuě le, jīntiān zhēn lěng.', uz: "Qor yog'ibdi, bugun havo juda sovuq.", ru: 'Идет снег, сегодня действительно холодно.', en: "It's snowing, it's really cold today." },
+              { speaker: 'B', hanzi: '有零下10度吧？', pinyin: 'Yǒu líng xià shí dù ba?', uz: "Minus 10 daraja bo'lsa kerak-a?", ru: 'Наверное, минус 10 градусов?', en: 'Must be minus 10 degrees?' },
+              { speaker: 'A', hanzi: '是啊，你穿得太少了，我们进房间吧。', pinyin: 'Shì a, nǐ chuān de tài shǎo le, wǒmen jìn fángjiān ba.', uz: 'Ha, juda yupqa kiyinibsan, ichkariga kira qolaylik.', ru: 'Да, ты одет слишком легко, давай зайдем в комнату.', en: "Yes, you are wearing too little, let's go inside the room." },
+              { speaker: 'B', hanzi: '好吧。', pinyin: 'Hǎo ba.', uz: 'Mayli.', ru: 'Хорошо.', en: 'Okay.' }
+            ]
+          },
+          {
+            title: { hanzi: '在家里', uz: 'Uyda', ru: 'Дома', en: 'At home' },
+            lines: [
+              { speaker: 'A', hanzi: '你在忙什么呢？', pinyin: 'Nǐ zài máng shénme ne?', uz: 'Nima bilan bandsan?', ru: 'Чем ты занят?', en: 'What are you busy with?' },
+              { speaker: 'B', hanzi: '我弟弟让我帮他找个房子，现在他家离公司有点儿远。', pinyin: 'Wǒ dìdi ràng wǒ bāng tā zhǎo ge fángzi, xiànzài tā jiā lí gōngsī yǒudiǎnr yuǎn.', uz: 'Ukam uy topishga yordam berishimni so\'ragandi. Hozir uning uyi ishxonasidan bir oz uzoq.', ru: 'Мой младший брат попросил меня помочь ему найти дом, сейчас его дом немного далеко от компании.', en: 'My younger brother asked me to help him find a house, currently his home is a bit far from the company.' },
+              { speaker: 'A', hanzi: '住得远真的很累！', pinyin: 'Zhù de yuǎn zhēn de hěn lèi!', uz: 'Uzoqda yashash haqiqatdan charchoqli.', ru: 'Жить далеко действительно утомительно!', en: 'Living far away is really tiring!' },
+              { speaker: 'B', hanzi: '是啊，他也希望能住得近一点儿。', pinyin: 'Shì a, tā yě xīwàng néng zhù de jìn yīdiǎnr.', uz: 'Ha, u ham yaqinroq joyda yashashni xohlaydi.', ru: 'Да, он тоже надеется жить немного поближе.', en: 'Yes, he also hopes to be able to live a bit closer.' }
+            ]
+          }
+        ];
+
+        const vocabQuizData = [
+          { q: '妻子', options: ['qor', "rafiqa, turmush o'rtog'i", 'uka', 'daraja'], a: "rafiqa, turmush o'rtog'i" },
+          { q: '雪', options: ['kiyinmoq', 'kirmoq', 'nol', 'qor'], a: 'qor' },
+          { q: '零', options: ['nol', 'yaqin', 'daraja', 'uka'], a: 'nol' },
+          { q: '度', options: ['qor', 'daraja', "rafiqa, turmush o'rtog'i", 'nol'], a: 'daraja' },
+          { q: '穿', options: ['kirmoq', 'uka', 'kiyinmoq', 'yaqin'], a: 'kiyinmoq' },
+          { q: '进', options: ['kiyinmoq', 'kirmoq', 'yaqin', 'uka'], a: 'kirmoq' },
+          { q: '弟弟', options: ["rafiqa, turmush o'rtog'i", 'uka', 'qor', 'nol'], a: 'uka' },
+          { q: '近', options: ['yaqin', 'kiyinmoq', 'daraja', 'kirmoq'], a: 'yaqin' },
+          { q: '得', options: ['qor', "holat/daraja to'ldiruvchisi yasovchi", 'uka', "rafiqa, turmush o'rtog'i"], a: "holat/daraja to'ldiruvchisi yasovchi" },
+          { q: '房间', options: ['xona', 'uy', 'uka', 'qor'], a: 'xona' }
+        ];
+
+        const grammarQuizData = [
+          { q: '他汉语说（  ）很好。', options: ['的', '得', '地'], a: '得' },
+          { q: '我睡（  ）也早。', options: ['得', '的', '地'], a: '得' },
+          { q: '你起得早（  ）早？', options: ['没', '不', '吗'], a: '不' },
+          { q: '他（  ）我学得好。', options: ['有', '比', '是'], a: '比' },
+          { q: '姐姐跑得比我（  ）。', options: ['跑', '得', '快'], a: '快' },
+          { q: '我妻子比我做（  ）好。', options: ['得', '的', '地'], a: '得' },
+          { q: '他写汉字写（  ）很好。', options: ['的', '得', '不'], a: '得' },
+          { q: '你每天早上几点（  ）床？', options: ['睡', '起', '去'], a: '起' },
+          { q: '昨天下雪下（  ）很大。', options: ['得', '的', '不'], a: '得' },
+          { q: '他每天晚上十点（  ）睡觉。', options: ['才', '就', '还'], a: '就' },
+          { q: '你穿（  ）太少了。', options: ['的', '得', '吗'], a: '得' },
+          { q: '今天冷，有零（  ）十度吧。', options: ['上', '下', '中'], a: '下' },
+          { q: '他家（  ）公司有点儿远。', options: ['比', '在', '离'], a: '离' },
+          { q: '他也希望（  ）住得近一点儿。', options: ['穿', '进', '能'], a: '能' },
+          { q: '我弟弟让我（  ）他找个房子。', options: ['帮', '进', '比'], a: '帮' }
+        ];
+
+        const fillBlanksData = [
+          { q: '她唱得', options: ['很漂亮', '很好', '很快'], a: '很好', full: '她唱得很好。' },
+          { q: '爸爸开车开得', options: ['很大', '很好', '很快'], a: '很快', full: '爸爸开车开得很快。' },
+          { q: '哥哥比我吃得', options: ['多', '读', '写'], a: '多', full: '哥哥比我吃得多。' },
+          { q: '爸爸比妈妈做饭做得', options: ['快', '好', '大'], a: '好', full: '爸爸比妈妈做饭做得好。' },
+          { q: '雨下得', options: ['很大', '很漂亮', '起床'], a: '很大', full: '雨下得很大。' },
+          { q: '你穿得太', options: ['少了', '近了', '远了'], a: '少了', full: '你穿得太少了。' },
+          { q: '我每天晚上十点就', options: ['睡觉', '起床', '下雪'], a: '睡觉', full: '我每天晚上十点就睡觉。' },
+          { q: '今天真冷，有零下十', options: ['度', '号', '点'], a: '度', full: '今天真冷，有零下十度。' },
+          { q: '现在他家离公司有点儿', options: ['远', '快', '早'], a: '远', full: '现在他家离公司有点儿远。' },
+          { q: '他也希望能住得', options: ['近一点儿', '早一点儿', '多一点儿'], a: '近一点儿', full: '他也希望能住得近一点儿。' }
+        ];
+
+        const SpeakerIcon = () => (
+          <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"></path>
+          </svg>
+        );
+
+        function App() {
+          const [activeTab, setActiveTab] = useState("Lug'at");
+          const tabs = ["Lug'at", "Lug'at Testi", "Matnlar", "Grammatika", "Grammatika Testi", "Mashqlar"];
+
+          const playAudio = (text, e) => {
+            if (e) e.stopPropagation();
+            const synth = window.speechSynthesis;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-CN';
+            synth.speak(utterance);
+          };
+
+          const VocabFlashcards = () => {
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [isFlipped, setIsFlipped] = useState(false);
+
+            const nextCard = () => {
+              setIsFlipped(false);
+              setCurrentIndex((prev) => (prev + 1) % vocabData.length);
+            };
+            const prevCard = () => {
+              setIsFlipped(false);
+              setCurrentIndex((prev) => (prev - 1 + vocabData.length) % vocabData.length);
+            };
+
+            const card = vocabData[currentIndex];
+
+            return (
+              <div className="flex flex-col items-center justify-center p-4 h-full">
+                <div 
+                  className="w-full max-w-md h-64 bg-white rounded-xl shadow-lg cursor-pointer transform transition-transform duration-500 flex flex-col justify-center items-center relative p-6 border-2 border-indigo-50"
+                  onClick={() => setIsFlipped(!isFlipped)}
+                >
+                  <button 
+                    onClick={(e) => playAudio(card.hanzi, e)}
+                    className="absolute top-4 right-4 p-2 bg-blue-50 rounded-full hover:bg-blue-100 transition-colors"
+                  >
+                    <SpeakerIcon />
+                  </button>
+                  
+                  {!isFlipped ? (
+                    <div className="text-6xl font-bold text-gray-800">{card.hanzi}</div>
+                  ) : (
+                    <div className="text-center flex flex-col space-y-3">
+                      <div className="text-3xl font-semibold text-indigo-600 mb-2">{card.pinyin}</div>
+                      <div className="text-lg">
+                        <span className="font-bold text-gray-500 text-sm block">UZ:</span> 
+                        {card.uz}
+                      </div>
+                      <div className="text-lg">
+                        <span className="font-bold text-gray-500 text-sm block">RU:</span> 
+                        {card.ru}
+                      </div>
+                      <div className="text-lg">
+                        <span className="font-bold text-gray-500 text-sm block">EN:</span> 
+                        {card.en}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="flex space-x-6 mt-8">
+                  <button onClick={prevCard} className="px-6 py-2 bg-indigo-500 text-white rounded-lg shadow hover:bg-indigo-600 transition-colors">Oldingi</button>
+                  <button onClick={nextCard} className="px-6 py-2 bg-indigo-500 text-white rounded-lg shadow hover:bg-indigo-600 transition-colors">Keyingi</button>
+                </div>
+                <div className="mt-4 text-gray-500">
+                  {currentIndex + 1} / {vocabData.length}
+                </div>
+              </div>
+            );
+          };
+
+          const Quiz = ({ data, isGrammar }) => {
+            const [currentQ, setCurrentQ] = useState(0);
+            const [score, setScore] = useState(0);
+            const [showScore, setShowScore] = useState(false);
+
+            const handleAnswer = (option) => {
+              if (option === data[currentQ].a) {
+                setScore(score + 1);
+              }
+              const nextQ = currentQ + 1;
+              if (nextQ < data.length) {
+                setCurrentQ(nextQ);
+              } else {
+                setShowScore(true);
+              }
+            };
+
+            const restart = () => {
+              setCurrentQ(0);
+              setScore(0);
+              setShowScore(false);
+            };
+
+            if (showScore) {
+              return (
+                <div className="flex flex-col items-center justify-center p-8 bg-white rounded-xl shadow border border-gray-100">
+                  <h2 className="text-3xl font-bold mb-4 text-indigo-700">Natija: {score} / {data.length}</h2>
+                  <button onClick={restart} className="px-6 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 transition">Qayta boshlash</button>
+                </div>
+              );
+            }
+
+            return (
+              <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow border border-gray-100 relative">
+                <div className="absolute top-6 right-8 text-gray-400 font-medium">
+                  {currentQ + 1} / {data.length}
+                </div>
+                <div className="mb-2 text-sm text-gray-500 font-bold uppercase tracking-wider text-center pr-12">
+                  {isGrammar ? "To'g'ri variantni tanlang:" : "Quyidagi iyeroglifning to'g'ri tarjimasini tanlang:"}
+                </div>
+                <div className="flex justify-center items-center mb-10 mt-8">
+                  <h2 className={`font-bold text-gray-800 text-center ${isGrammar ? 'text-3xl' : 'text-7xl'}`}>
+                    {data[currentQ].q}
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {data[currentQ].options.map((opt, i) => (
+                    <button 
+                      key={i} 
+                      onClick={() => handleAnswer(opt)}
+                      className="p-4 bg-gray-50 text-gray-700 rounded-lg shadow-sm border border-gray-200 hover:bg-indigo-50 hover:border-indigo-300 transition text-lg"
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          };
+
+          const Dialogues = () => (
+            <div className="space-y-8 pb-8">
+              {dialogData.map((dialog, i) => (
+                <div key={i} className="bg-white rounded-xl shadow p-6 border border-gray-100">
+                  <h3 className="text-2xl font-bold text-indigo-700 mb-4 pb-2 border-b">
+                    {dialog.title.hanzi} 
+                    <span className="text-sm text-gray-500 font-normal ml-4">
+                       ({dialog.title.uz} / {dialog.title.ru} / {dialog.title.en})
+                    </span>
+                  </h3>
+                  <div className="space-y-4">
+                    {dialog.lines.map((line, j) => (
+                      <div key={j} className="flex gap-4 p-3 rounded hover:bg-gray-50 transition relative group">
+                        <div className="font-bold text-xl text-indigo-500 w-8 flex-shrink-0">{line.speaker}:</div>
+                        <div className="flex-1">
+                          <div className="text-xl text-gray-800 mb-1 flex items-center gap-3">
+                            {line.hanzi}
+                            <button onClick={() => playAudio(line.hanzi)} className="p-1.5 bg-blue-50 rounded-full hover:bg-blue-100 transition opacity-0 group-hover:opacity-100">
+                              <SpeakerIcon />
+                            </button>
+                          </div>
+                          <div className="text-indigo-600 mb-2">{line.pinyin}</div>
+                          <div className="text-sm text-gray-600 space-y-1">
+                            <div><span className="font-semibold text-gray-400">UZ:</span> {line.uz}</div>
+                            <div><span className="font-semibold text-gray-400">RU:</span> {line.ru}</div>
+                            <div><span className="font-semibold text-gray-400">EN:</span> {line.en}</div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+
+          const Grammar = () => (
+            <div className="space-y-8 pb-8">
+              <div className="bg-white rounded-xl shadow p-6 border border-gray-100">
+                <h3 className="text-2xl font-bold text-indigo-700 mb-4 pb-2 border-b">
+                  1. 程度补语 / Daraja to'ldiruvchisi
+                </h3>
+                <div className="space-y-4 text-gray-700 text-lg">
+                  <p><strong>UZ:</strong> Daraja to'ldiruvchisi ish-harakatning natijasi, darajasi, holatini tasvirlaydi yoki baholaydi. Bunda "得" ko'makchisi fe'ldan keyin qo'yiladi.</p>
+                  <p><strong>RU:</strong> Дополнение степени описывает результат, степень или состояние действия. Частица "得" ставится после глагола.</p>
+                  <p><strong>EN:</strong> The degree complement describes the result, degree, or state of an action. The particle "得" is placed after the verb.</p>
+                  
+                  <div className="bg-blue-50 p-4 rounded-lg mt-4">
+                    <h4 className="font-bold mb-2">Qoidalar (Rules):</h4>
+                    <ul className="list-disc pl-5 space-y-2">
+                      <li><strong>Tasdiq (Positive):</strong> Fe'l (Verb) + 得 + Sifat (Adjective). <br/><span className="text-indigo-600">他起得早。(U erta turadi.)</span></li>
+                      <li><strong>Inkor (Negative):</strong> Fe'l (Verb) + 得 + 不 + Sifat (Adjective). <br/><span className="text-indigo-600">我住得不远。(Men uzoqda yashamayman.)</span></li>
+                      <li><strong>So'roq (Question):</strong> Fe'l (Verb) + 得 + Sifat + 不 + Sifat? <br/><span className="text-indigo-600">你起得早不早？(Erta turasanmi?)</span></li>
+                      <li><strong>To'ldiruvchi bilan (With Object):</strong> Fe'l + To'ldiruvchi(Object) + Fe'l + 得 + Sifat. <br/><span className="text-indigo-600">他说汉语说得很好。(U xitoy tilida juda yaxshi gapiradi.)</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl shadow p-6 border border-gray-100">
+                <h3 className="text-2xl font-bold text-indigo-700 mb-4 pb-2 border-b">
+                  2. “比”字句 (2) / "比" Grammatikasi (2)
+                </h3>
+                <div className="space-y-4 text-gray-700 text-lg">
+                  <p><strong>UZ:</strong> Agar fe'l holat to'ldiruvchisi "得" bilan birga kelsa, "比" so'zini fe'ldan oldin ham, to'ldiruvchidan keyin ham qo'yish mumkin.</p>
+                  <p><strong>RU:</strong> Если глагол идет с дополнением степени "得", "比" можно поставить как перед глаголом, так и перед дополнением.</p>
+                  <p><strong>EN:</strong> If the verb has a degree complement "得", "比" can be placed either before the verb or before the complement.</p>
+                  
+                  <div className="bg-blue-50 p-4 rounded-lg mt-4">
+                    <h4 className="font-bold mb-2">Misollar (Examples):</h4>
+                    <ul className="list-disc pl-5 space-y-3">
+                      <li>
+                        <strong>A + 比 + B + Fe'l + 得 + Sifat</strong><br/>
+                        <span className="text-indigo-600">他比我学得好。(U mendan yaxshi o'qiydi.)</span>
+                      </li>
+                      <li>
+                        <strong>A + Fe'l + 得 + 比 + B + Sifat</strong><br/>
+                        <span className="text-indigo-600">他学得比我好。(U mendan yaxshi o'qiydi.)</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+
+          const FillBlanks = () => {
+            const [answers, setAnswers] = useState({});
+            
+            const handleSelect = (index, value) => {
+              setAnswers({...answers, [index]: value});
+            };
+
+            return (
+              <div className="max-w-3xl mx-auto space-y-6">
+                <div className="bg-white p-6 rounded-xl shadow mb-6 border border-gray-100">
+                  <h2 className="text-xl font-bold mb-2 text-indigo-700">Quyidagi so'zlardan mosini tanlab gapni to'ldiring:</h2>
+                  <p className="text-gray-500 mb-4 text-sm">Fill in the blanks with the correct words.</p>
+                  
+                  <div className="space-y-6">
+                    {fillBlanksData.map((item, idx) => (
+                      <div key={idx} className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="text-2xl font-medium text-gray-800 w-full sm:w-1/2">
+                          {item.q} <span className="inline-block w-24 border-b-2 border-indigo-500 mx-2 text-center text-indigo-600 font-bold">{answers[idx] || ''}</span>
+                        </div>
+                        <div className="flex gap-2 w-full sm:w-1/2 justify-end flex-wrap">
+                          {item.options.map(opt => (
+                            <button
+                              key={opt}
+                              onClick={() => handleSelect(idx, opt)}
+                              className={`px-4 py-2 rounded-md shadow-sm transition-colors ${answers[idx] === opt ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 hover:bg-indigo-50 border border-gray-300'}`}
+                            >
+                              {opt}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="mt-8 text-center border-t pt-6">
+                     <h3 className="text-lg font-bold text-gray-700 mb-4">Natijalar (Results):</h3>
+                     <div className="flex flex-wrap justify-center gap-3">
+                       {fillBlanksData.map((item, idx) => {
+                         const isCorrect = answers[idx] === item.a;
+                         const hasAnswer = answers[idx] !== undefined;
+                         return (
+                           <div key={idx} className={`px-4 py-2 rounded-full border ${hasAnswer ? (isCorrect ? 'bg-green-100 border-green-300 text-green-700' : 'bg-red-100 border-red-300 text-red-700') : 'bg-gray-100 border-gray-300 text-gray-500'}`}>
+                             {idx + 1}: {hasAnswer ? (isCorrect ? "To'g'ri (✓)" : "Xato (✗)") : "Bajarilmagan"}
+                           </div>
+                         )
+                       })}
+                     </div>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <div className="min-h-screen bg-gray-100 font-sans flex flex-col">
+              <header className="bg-indigo-700 text-white py-8 shadow-md">
+                <div className="container mx-auto px-4 text-center">
+                  <h1 className="text-4xl font-extrabold mb-2">第十二课: 你穿得太少了</h1>
+                  <p className="text-xl font-medium opacity-90 tracking-wide">
+                    Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz
+                  </p>
+                </div>
+              </header>
+
+              <main className="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+                <div className="flex flex-wrap justify-center gap-2 mb-8">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveTab(tab)}
+                      className={`px-5 py-2.5 rounded-full font-semibold transition-all duration-300 shadow-sm ${
+                        activeTab === tab
+                          ? 'bg-indigo-600 text-white shadow-md transform scale-105'
+                          : 'bg-white text-gray-600 hover:bg-indigo-50 border border-gray-200'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="bg-gray-50 rounded-2xl p-2 md:p-6 min-h-[50vh]">
+                  {activeTab === "Lug'at" && <VocabFlashcards />}
+                  {activeTab === "Lug'at Testi" && <Quiz data={vocabQuizData} isGrammar={false} />}
+                  {activeTab === "Matnlar" && <Dialogues />}
+                  {activeTab === "Grammatika" && <Grammar />}
+                  {activeTab === "Grammatika Testi" && <Quiz data={grammarQuizData} isGrammar={true} />}
+                  {activeTab === "Mashqlar" && <FillBlanks />}
+                </div>
+              </main>
+
+              <footer className="bg-gray-800 text-gray-300 py-6 mt-auto">
+                <div className="container mx-auto px-4 text-center space-y-2">
+                  <p className="font-semibold text-lg">HSK 2 Standard Course - Lesson 12</p>
+                  <p className="text-sm opacity-75">© 2026 Dilfuza Kāng lǎo shī (telegram@diffila)</p>
+                </div>
+              </footer>
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
 </body>
 </html>
